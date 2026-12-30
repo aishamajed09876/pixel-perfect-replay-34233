@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import ReactMarkdown from 'react-markdown';
 import { useServerFn } from '@tanstack/react-start';
 import { Send } from 'lucide-react';
 import { askFloo } from '@/lib/kenzi.functions';
@@ -7,40 +8,52 @@ import { DemoNotice, flooUrl } from '@/components/kenzi/common';
 import { useKenzi } from '@/components/kenzi/provider';
 
 export const Route = createFileRoute('/floo')({
-  head: () => ({ meta: [{ title: 'صديقي فِلّو | كنزي' }, { name: 'description', content: 'فِلّو، روبوت كنزي الودود، يجيب عن أسئلة الأطفال حول الادخار والمصروف والعطاء بكلمات بسيطة.' }, { property: 'og:title', content: 'صديقي فِلّو | كنزي' }, { property: 'og:description', content: 'اسأل فِلّو عن الادخار والمصروف والتخطيط.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }] }),
+  head: () => ({ meta: [{ title: 'صديقي فِلّو | كنزي' }, { name: 'description', content: 'فِلّو، روبوت كنزي الودود، يجيب عن أي سؤال يكتبه الطفل بكلمات بسيطة ومشجعة.' }, { property: 'og:title', content: 'صديقي فِلّو | كنزي' }, { property: 'og:description', content: 'اسأل فِلّو عن أي شيء يخطر ببالك.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }] }),
   component: Floo,
 });
-const ready = [
-  { q: 'ما هو الادخار؟', a: 'الادخار أن تحتفظ بجزء من مالك اليوم لتشتري به شيئًا تحبه غدًا. ابدأ بمبلغ صغير وكرّره كل أسبوع!' },
-  { q: 'كيف أفرّق بين الاحتياج والرغبة؟', a: 'اسأل نفسك: هل أستطيع العيش بدونه؟ إن كان الجواب لا، فهو احتياج مثل الطعام. وإن كان نعم، فهو رغبة مثل لعبة جديدة.' },
-  { q: 'كيف أصل إلى هدفي أسرع؟', a: 'اكتب هدفك وسعره في عالمي الصغير، ثم ادّخر مبلغًا ثابتًا كل أسبوع. وكلما قلّلت من الرغبات، اقتربت أكثر!' },
-  { q: 'لماذا نعطي الآخرين؟', a: 'لأن العطاء يُسعدنا ويُسعد غيرنا. وقد يكون مالًا قليلًا، أو كتابًا، أو مساعدة بوقتك.' },
-];
-type Msg = { from: 'floo' | 'user'; text: string };
+const ideas = ['ما هو الادخار؟', 'لماذا السماء زرقاء؟', 'كيف أجمع ثمن دراجة؟', 'احكِ لي قصة قصيرة عن عملة شجاعة', 'How do rockets fly?'];
+const hello = 'أهلًا يا بطل! أنا فِلّو 🤖 اسألني عن أي شيء يخطر ببالك، وسأجيبك.';
+type Msg = { role: 'user' | 'assistant'; content: string; failed?: boolean };
 function Floo() {
-  const { child, isDemo } = useKenzi();
+  const { user, child, isDemo, isAdmin } = useKenzi();
   const ask = useServerFn(askFloo);
-  const smart = !isDemo && child.aiEnabled;
-  const [messages, setMessages] = useState<Msg[]>([{ from: 'floo', text: 'أهلًا يا بطل! أنا فِلّو. اسألني عن الادخار والمصروف والعطاء.' }]);
+  const smart = isAdmin || (!isDemo && child.aiEnabled);
+  const [messages, setMessages] = useState<Msg[]>([]);
   const [text, setText] = useState(''), [busy, setBusy] = useState(false);
-  const say = (q: string, a: string) => setMessages(m => [...m, { from: 'user', text: q }, { from: 'floo', text: a }]);
-  async function submit(e: FormEvent) {
-    e.preventDefault();
-    const q = text.trim();
-    if (!q || busy) return;
+  const end = useRef<HTMLDivElement>(null);
+  useEffect(() => { end.current?.scrollIntoView({ block: 'nearest' }); }, [messages, busy]);
+  async function send(question: string) {
+    const q = question.trim();
+    if (!q || busy || !smart) return;
+    // Failed turns are shown but never sent back as conversation context.
+    const history = [...messages.filter(m => !m.failed), { role: 'user' as const, content: q }];
+    setMessages(m => [...m, { role: 'user', content: q }]);
     setText(''); setBusy(true);
-    try { const r = await ask({ data: { question: q } }); say(q, r.answer ?? r.error ?? 'حاول مرة أخرى.'); }
-    catch { say(q, 'تعذر الوصول إلى فِلّو الآن. حاول لاحقًا.'); }
+    try {
+      const r = await ask({ data: { messages: history.slice(-24).map(m => ({ role: m.role, content: m.content.slice(0, 4000) })) } });
+      setMessages(m => r.answer ? [...m, { role: 'assistant', content: r.answer }] : [...m.slice(0, -1), { role: 'user', content: q, failed: true }, { role: 'assistant', content: r.error ?? 'حاول مرة أخرى.', failed: true }]);
+    } catch {
+      setMessages(m => [...m.slice(0, -1), { role: 'user', content: q, failed: true }, { role: 'assistant', content: 'تعذر الوصول إلى فِلّو الآن. حاول بعد قليل.', failed: true }]);
+    }
     setBusy(false);
   }
+  function submit(e: FormEvent) { e.preventDefault(); void send(text); }
   return <main className="page-shell">
     <DemoNotice />
     <div className="chat-layout">
-      <div className="chat-character"><img src={flooUrl} alt="فِلّو، روبوت كنزي الودود" /><h2>فِلّو</h2><p>صديقك في كل مغامرة. يشرح ويشجّع، والقرار دائمًا لك.</p></div>
-      <div className="panel"><div className="chat-messages" aria-live="polite">{messages.map((m, i) => <div key={i} className={`message${m.from === 'user' ? ' user' : ''}`}><small>{m.from === 'user' ? child.name : 'فِلّو'}</small>{m.text}</div>)}{busy && <div className="message"><small>فِلّو</small>أفكّر…</div>}</div>
-        <div className="suggestions">{ready.map(r => <button key={r.q} onClick={() => say(r.q, r.a)}>{r.q}</button>)}</div>
-        {smart ? <form className="chat-input" onSubmit={submit}><label className="sr-only" htmlFor="floo-q">سؤالك لفِلّو</label><input id="floo-q" value={text} maxLength={1000} onChange={e => setText(e.target.value)} placeholder="اكتب سؤالك هنا…" /><button className="button" disabled={busy} aria-label="أرسل"><Send size={18} /></button></form>
-          : <p className="voice-note">اختر سؤالًا من الأعلى ليجيبك فِلّو. كتابة أسئلتك الخاصة تحتاج حساب طفل يفعّل له ولي الأمر المحادثة الذكية من <Link to="/parent" className="text-link">مساحة ولي الأمر</Link>.</p>}
+      <div className="chat-character"><img src={flooUrl} alt="فِلّو، روبوت كنزي الودود" /><h2>فِلّو</h2><p>صديقك الذكي في كل مغامرة. اسأله عن أي شيء، وتابع الحديث معه كما تحب.</p></div>
+      <div className="panel">
+        <div className="chat-messages" aria-live="polite">
+          <div className="message"><small>فِلّو</small>{hello}</div>
+          {messages.map((m, i) => <div key={i} className={`message${m.role === 'user' ? ' user' : ''}`}><small>{m.role === 'user' ? (isAdmin && isDemo ? 'أنتِ' : child.name) : 'فِلّو'}</small>{m.role === 'user' || m.failed ? m.content : <div className="message-text"><ReactMarkdown>{m.content}</ReactMarkdown></div>}</div>)}
+          {busy && <div className="message"><small>فِلّو</small>أفكّر…</div>}
+          <div ref={end} />
+        </div>
+        {smart ? <>
+          {messages.length === 0 && <div className="suggestions" aria-label="أفكار لأسئلة">{ideas.map(q => <button key={q} type="button" disabled={busy} onClick={() => void send(q)}>{q}</button>)}</div>}
+          <form className="chat-input" onSubmit={submit}><label className="sr-only" htmlFor="floo-q">سؤالك لفِلّو</label><input id="floo-q" value={text} maxLength={1000} autoComplete="off" onChange={e => setText(e.target.value)} placeholder="اكتب أي سؤال هنا…" /><button className="button" disabled={busy || !text.trim()} aria-label="أرسل"><Send size={18} /></button></form>
+          {messages.length > 0 && <button type="button" className="text-link chat-reset" disabled={busy} onClick={() => setMessages([])}>محادثة جديدة</button>}
+        </> : <p className="voice-note chat-locked">{!user ? <>لتكتب لفِلّو أي سؤال تريده، <Link to="/auth" className="text-link">سجّل الدخول بحساب الطفل</Link> بعد أن يفعّل ولي الأمر المحادثة.</> : <>محادثة فِلّو تحتاج موافقة ولي الأمر. اطلب منه تفعيلها من <Link to="/parent" className="text-link">مساحة ولي الأمر</Link>، ثم اكتب أي سؤال تريده.</>}</p>}
       </div>
     </div>
   </main>;
