@@ -50,35 +50,172 @@ export type Database = {
           },
         ]
       }
-      children: {
+      admin_invites: {
         Row: {
-          avatar: string
           created_at: string
-          id: string
-          name: string
-          parent_id: string
+          email: string
         }
         ComputedFields: never
         Insert: {
-          avatar?: string
           created_at?: string
-          id?: string
-          name: string
-          parent_id: string
+          email: string
         }
         Update: {
+          created_at?: string
+          email?: string
+        }
+        Relationships: []
+      }
+      children: {
+        Row: {
+          ai_enabled: boolean
+          avatar: string
+          created_at: string
+          daily_allowance: number
+          guardian_id: string | null
+          id: string
+          link_code: string
+          name: string
+          parent_id: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_enabled?: boolean
           avatar?: string
           created_at?: string
+          daily_allowance?: number
+          guardian_id?: string | null
           id?: string
+          link_code?: string
+          name: string
+          parent_id: string
+          user_id?: string | null
+        }
+        Update: {
+          ai_enabled?: boolean
+          avatar?: string
+          created_at?: string
+          daily_allowance?: number
+          guardian_id?: string | null
+          id?: string
+          link_code?: string
           name?: string
           parent_id?: string
+          user_id?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "children_guardian_id_fkey"
+            columns: ["guardian_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "children_parent_id_fkey"
             columns: ["parent_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "children_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      content_items: {
+        Row: {
+          badge: string | null
+          created_at: string
+          emoji: string
+          id: string
+          kind: string
+          period: string | null
+          published: boolean
+          questions: NonNullable<Json>
+          reward: number
+          slides: NonNullable<Json>
+          sort: number
+          summary: string
+          title: string
+          topic: string
+        }
+        ComputedFields: never
+        Insert: {
+          badge?: string | null
+          created_at?: string
+          emoji?: string
+          id: string
+          kind: string
+          period?: string | null
+          published?: boolean
+          questions?: NonNullable<Json>
+          reward?: number
+          slides?: NonNullable<Json>
+          sort?: number
+          summary?: string
+          title: string
+          topic?: string
+        }
+        Update: {
+          badge?: string | null
+          created_at?: string
+          emoji?: string
+          id?: string
+          kind?: string
+          period?: string | null
+          published?: boolean
+          questions?: NonNullable<Json>
+          reward?: number
+          slides?: NonNullable<Json>
+          sort?: number
+          summary?: string
+          title?: string
+          topic?: string
+        }
+        Relationships: []
+      }
+      content_progress: {
+        Row: {
+          child_id: string
+          completed_at: string
+          item_id: string
+          period_key: string
+          points: number
+        }
+        ComputedFields: never
+        Insert: {
+          child_id: string
+          completed_at?: string
+          item_id: string
+          period_key?: string
+          points: number
+        }
+        Update: {
+          child_id?: string
+          completed_at?: string
+          item_id?: string
+          period_key?: string
+          points?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "content_progress_child_id_fkey"
+            columns: ["child_id"]
+            isOneToOne: false
+            referencedRelation: "children"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "content_progress_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "content_items"
             referencedColumns: ["id"]
           },
         ]
@@ -153,6 +290,85 @@ export type Database = {
           },
         ]
       }
+      market_purchases: {
+        Row: {
+          child_id: string
+          created_at: string
+          day: string
+          id: string
+          price: number
+          product_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          child_id: string
+          created_at?: string
+          day: string
+          id?: string
+          price: number
+          product_id: string
+        }
+        Update: {
+          child_id?: string
+          created_at?: string
+          day?: string
+          id?: string
+          price?: number
+          product_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "market_purchases_child_id_fkey"
+            columns: ["child_id"]
+            isOneToOne: false
+            referencedRelation: "children"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      piggy_deposits: {
+        Row: {
+          amount: number
+          child_id: string
+          created_at: string
+          goal_id: string | null
+          id: string
+          note: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          child_id: string
+          created_at?: string
+          goal_id?: string | null
+          id?: string
+          note?: string
+        }
+        Update: {
+          amount?: number
+          child_id?: string
+          created_at?: string
+          goal_id?: string | null
+          id?: string
+          note?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "piggy_deposits_child_id_fkey"
+            columns: ["child_id"]
+            isOneToOne: false
+            referencedRelation: "children"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "piggy_deposits_goal_id_fkey"
+            columns: ["goal_id"]
+            isOneToOne: false
+            referencedRelation: "savings_goals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       piggy_models: {
         Row: {
           child_id: string
@@ -221,26 +437,35 @@ export type Database = {
       }
       profiles: {
         Row: {
+          account_type: string
           ai_enabled: boolean
           created_at: string
+          disabled: boolean
           display_name: string
           id: string
           parental_consent: boolean
+          username: string | null
         }
         ComputedFields: never
         Insert: {
+          account_type?: string
           ai_enabled?: boolean
           created_at?: string
+          disabled?: boolean
           display_name?: string
           id: string
           parental_consent?: boolean
+          username?: string | null
         }
         Update: {
+          account_type?: string
           ai_enabled?: boolean
           created_at?: string
+          disabled?: boolean
           display_name?: string
           id?: string
           parental_consent?: boolean
+          username?: string | null
         }
         Relationships: []
       }
@@ -249,6 +474,7 @@ export type Database = {
           child_id: string
           created_at: string
           id: string
+          image_path: string | null
           name: string
           target: number
         }
@@ -257,6 +483,7 @@ export type Database = {
           child_id: string
           created_at?: string
           id?: string
+          image_path?: string | null
           name: string
           target: number
         }
@@ -264,6 +491,7 @@ export type Database = {
           child_id?: string
           created_at?: string
           id?: string
+          image_path?: string | null
           name?: string
           target?: number
         }
@@ -329,6 +557,70 @@ export type Database = {
         }
         Relationships: []
       }
+      support_messages: {
+        Row: {
+          admin_reply: string
+          body: string
+          created_at: string
+          id: string
+          kind: string
+          sender_id: string
+          status: string
+          subject: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_reply?: string
+          body: string
+          created_at?: string
+          id?: string
+          kind: string
+          sender_id: string
+          status?: string
+          subject: string
+          updated_at?: string
+        }
+        Update: {
+          admin_reply?: string
+          body?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          sender_id?: string
+          status?: string
+          subject?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -338,9 +630,17 @@ export type Database = {
         Args: { p_activity: string; p_answer: number; p_child: string }
         Returns: Json
       }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      kenzi_child_totals: { Args: { p_child: string }; Returns: Json }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -467,6 +767,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const

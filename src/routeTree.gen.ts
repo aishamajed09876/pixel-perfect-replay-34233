@@ -10,33 +10,213 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DreamsRouteImport } from './routes/dreams'
+import { Route as FlooRouteImport } from './routes/floo'
+import { Route as PiggyRouteImport } from './routes/piggy'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SchoolRouteImport } from './routes/school'
+import { Route as AuthenticatedParentRouteImport } from './routes/_authenticated/parent'
+import { Route as NeighborhoodIndexRouteImport } from './routes/neighborhood.index'
+import { Route as NeighborhoodChallengesRouteImport } from './routes/neighborhood.challenges'
+import { Route as NeighborhoodGardenRouteImport } from './routes/neighborhood.garden'
+import { Route as NeighborhoodLibraryRouteImport } from './routes/neighborhood.library'
+import { Route as NeighborhoodMarketRouteImport } from './routes/neighborhood.market'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DreamsRoute = DreamsRouteImport.update({
+  id: '/dreams',
+  path: '/dreams',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FlooRoute = FlooRouteImport.update({
+  id: '/floo',
+  path: '/floo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PiggyRoute = PiggyRouteImport.update({
+  id: '/piggy',
+  path: '/piggy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchoolRoute = SchoolRouteImport.update({
+  id: '/school',
+  path: '/school',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedParentRoute = AuthenticatedParentRouteImport.update({
+  id: '/parent',
+  path: '/parent',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const NeighborhoodIndexRoute = NeighborhoodIndexRouteImport.update({
+  id: '/neighborhood/',
+  path: '/neighborhood/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeighborhoodChallengesRoute = NeighborhoodChallengesRouteImport.update({
+  id: '/neighborhood/challenges',
+  path: '/neighborhood/challenges',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeighborhoodGardenRoute = NeighborhoodGardenRouteImport.update({
+  id: '/neighborhood/garden',
+  path: '/neighborhood/garden',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeighborhoodLibraryRoute = NeighborhoodLibraryRouteImport.update({
+  id: '/neighborhood/library',
+  path: '/neighborhood/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeighborhoodMarketRoute = NeighborhoodMarketRouteImport.update({
+  id: '/neighborhood/market',
+  path: '/neighborhood/market',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/dreams': typeof DreamsRoute
+  '/floo': typeof FlooRoute
+  '/piggy': typeof PiggyRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/school': typeof SchoolRoute
+  '/parent': typeof AuthenticatedParentRoute
+  '/neighborhood/challenges': typeof NeighborhoodChallengesRoute
+  '/neighborhood/garden': typeof NeighborhoodGardenRoute
+  '/neighborhood/library': typeof NeighborhoodLibraryRoute
+  '/neighborhood/market': typeof NeighborhoodMarketRoute
+  '/neighborhood/': typeof NeighborhoodIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/dreams': typeof DreamsRoute
+  '/floo': typeof FlooRoute
+  '/piggy': typeof PiggyRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/school': typeof SchoolRoute
+  '/parent': typeof AuthenticatedParentRoute
+  '/neighborhood/challenges': typeof NeighborhoodChallengesRoute
+  '/neighborhood/garden': typeof NeighborhoodGardenRoute
+  '/neighborhood/library': typeof NeighborhoodLibraryRoute
+  '/neighborhood/market': typeof NeighborhoodMarketRoute
+  '/neighborhood': typeof NeighborhoodIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/dreams': typeof DreamsRoute
+  '/floo': typeof FlooRoute
+  '/piggy': typeof PiggyRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/school': typeof SchoolRoute
+  '/_authenticated/parent': typeof AuthenticatedParentRoute
+  '/neighborhood/challenges': typeof NeighborhoodChallengesRoute
+  '/neighborhood/garden': typeof NeighborhoodGardenRoute
+  '/neighborhood/library': typeof NeighborhoodLibraryRoute
+  '/neighborhood/market': typeof NeighborhoodMarketRoute
+  '/neighborhood/': typeof NeighborhoodIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/dreams'
+    | '/floo'
+    | '/piggy'
+    | '/privacy'
+    | '/reset-password'
+    | '/school'
+    | '/parent'
+    | '/neighborhood/challenges'
+    | '/neighborhood/garden'
+    | '/neighborhood/library'
+    | '/neighborhood/market'
+    | '/neighborhood/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/dreams'
+    | '/floo'
+    | '/piggy'
+    | '/privacy'
+    | '/reset-password'
+    | '/school'
+    | '/parent'
+    | '/neighborhood/challenges'
+    | '/neighborhood/garden'
+    | '/neighborhood/library'
+    | '/neighborhood/market'
+    | '/neighborhood'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/dreams'
+    | '/floo'
+    | '/piggy'
+    | '/privacy'
+    | '/reset-password'
+    | '/school'
+    | '/_authenticated/parent'
+    | '/neighborhood/challenges'
+    | '/neighborhood/garden'
+    | '/neighborhood/library'
+    | '/neighborhood/market'
+    | '/neighborhood/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  DreamsRoute: typeof DreamsRoute
+  FlooRoute: typeof FlooRoute
+  PiggyRoute: typeof PiggyRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SchoolRoute: typeof SchoolRoute
+  NeighborhoodChallengesRoute: typeof NeighborhoodChallengesRoute
+  NeighborhoodGardenRoute: typeof NeighborhoodGardenRoute
+  NeighborhoodLibraryRoute: typeof NeighborhoodLibraryRoute
+  NeighborhoodMarketRoute: typeof NeighborhoodMarketRoute
+  NeighborhoodIndexRoute: typeof NeighborhoodIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +228,133 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dreams': {
+      id: '/dreams'
+      path: '/dreams'
+      fullPath: '/dreams'
+      preLoaderRoute: typeof DreamsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/floo': {
+      id: '/floo'
+      path: '/floo'
+      fullPath: '/floo'
+      preLoaderRoute: typeof FlooRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/piggy': {
+      id: '/piggy'
+      path: '/piggy'
+      fullPath: '/piggy'
+      preLoaderRoute: typeof PiggyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/school': {
+      id: '/school'
+      path: '/school'
+      fullPath: '/school'
+      preLoaderRoute: typeof SchoolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/parent': {
+      id: '/_authenticated/parent'
+      path: '/parent'
+      fullPath: '/parent'
+      preLoaderRoute: typeof AuthenticatedParentRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/neighborhood/': {
+      id: '/neighborhood/'
+      path: '/neighborhood'
+      fullPath: '/neighborhood/'
+      preLoaderRoute: typeof NeighborhoodIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/neighborhood/challenges': {
+      id: '/neighborhood/challenges'
+      path: '/neighborhood/challenges'
+      fullPath: '/neighborhood/challenges'
+      preLoaderRoute: typeof NeighborhoodChallengesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/neighborhood/garden': {
+      id: '/neighborhood/garden'
+      path: '/neighborhood/garden'
+      fullPath: '/neighborhood/garden'
+      preLoaderRoute: typeof NeighborhoodGardenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/neighborhood/library': {
+      id: '/neighborhood/library'
+      path: '/neighborhood/library'
+      fullPath: '/neighborhood/library'
+      preLoaderRoute: typeof NeighborhoodLibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/neighborhood/market': {
+      id: '/neighborhood/market'
+      path: '/neighborhood/market'
+      fullPath: '/neighborhood/market'
+      preLoaderRoute: typeof NeighborhoodMarketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedParentRoute: typeof AuthenticatedParentRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedParentRoute: AuthenticatedParentRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  DreamsRoute: DreamsRoute,
+  FlooRoute: FlooRoute,
+  PiggyRoute: PiggyRoute,
+  PrivacyRoute: PrivacyRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SchoolRoute: SchoolRoute,
+  NeighborhoodChallengesRoute: NeighborhoodChallengesRoute,
+  NeighborhoodGardenRoute: NeighborhoodGardenRoute,
+  NeighborhoodLibraryRoute: NeighborhoodLibraryRoute,
+  NeighborhoodMarketRoute: NeighborhoodMarketRoute,
+  NeighborhoodIndexRoute: NeighborhoodIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

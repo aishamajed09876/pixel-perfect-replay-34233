@@ -8,6 +8,27 @@
       "when": 1798614095063,
       "tag": "0000_kenzi_learning_world",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798638730314,
+      "tag": "0001_kenzi_worlds_accounts_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798638752476,
+      "tag": "0002_kenzi_admin_invites",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798638831361,
+      "tag": "0003_kenzi_child_totals",
+      "breakpoints": true
     }
   ]
 }
