@@ -43,6 +43,13 @@
       "when": 1798640635758,
       "tag": "0005_kenzi_floo_on_by_default",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798640770845,
+      "tag": "0006_kenzi_close_retired_tables",
+      "breakpoints": true
     }
   ]
 }
