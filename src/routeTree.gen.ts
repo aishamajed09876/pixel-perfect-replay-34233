@@ -18,6 +18,7 @@ import { Route as PiggyRouteImport } from './routes/piggy'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SchoolRouteImport } from './routes/school'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedParentRouteImport } from './routes/_authenticated/parent'
 import { Route as NeighborhoodIndexRouteImport } from './routes/neighborhood.index'
 import { Route as NeighborhoodChallengesRouteImport } from './routes/neighborhood.challenges'
@@ -69,6 +70,11 @@ const SchoolRoute = SchoolRouteImport.update({
   path: '/school',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedParentRoute = AuthenticatedParentRouteImport.update({
   id: '/parent',
   path: '/parent',
@@ -109,6 +115,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/school': typeof SchoolRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/parent': typeof AuthenticatedParentRoute
   '/neighborhood/challenges': typeof NeighborhoodChallengesRoute
   '/neighborhood/garden': typeof NeighborhoodGardenRoute
@@ -125,6 +132,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/school': typeof SchoolRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/parent': typeof AuthenticatedParentRoute
   '/neighborhood/challenges': typeof NeighborhoodChallengesRoute
   '/neighborhood/garden': typeof NeighborhoodGardenRoute
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/school': typeof SchoolRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/parent': typeof AuthenticatedParentRoute
   '/neighborhood/challenges': typeof NeighborhoodChallengesRoute
   '/neighborhood/garden': typeof NeighborhoodGardenRoute
@@ -161,6 +170,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/school'
+    | '/admin'
     | '/parent'
     | '/neighborhood/challenges'
     | '/neighborhood/garden'
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/school'
+    | '/admin'
     | '/parent'
     | '/neighborhood/challenges'
     | '/neighborhood/garden'
@@ -194,6 +205,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/school'
+    | '/_authenticated/admin'
     | '/_authenticated/parent'
     | '/neighborhood/challenges'
     | '/neighborhood/garden'
@@ -284,6 +296,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SchoolRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/parent': {
       id: '/_authenticated/parent'
       path: '/parent'
@@ -330,10 +349,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedParentRoute: typeof AuthenticatedParentRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedParentRoute: AuthenticatedParentRoute,
 }
 
