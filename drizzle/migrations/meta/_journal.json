@@ -36,6 +36,13 @@
       "when": 1798640055033,
       "tag": "0004_kenzi_admin_after_verification",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798640635758,
+      "tag": "0005_kenzi_floo_on_by_default",
+      "breakpoints": true
     }
   ]
 }

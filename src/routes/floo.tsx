@@ -53,7 +53,7 @@ function Floo() {
           {messages.length === 0 && <div className="suggestions" aria-label="أفكار لأسئلة">{ideas.map(q => <button key={q} type="button" disabled={busy} onClick={() => void send(q)}>{q}</button>)}</div>}
           <form className="chat-input" onSubmit={submit}><label className="sr-only" htmlFor="floo-q">سؤالك لفِلّو</label><input id="floo-q" value={text} maxLength={1000} autoComplete="off" onChange={e => setText(e.target.value)} placeholder="اكتب أي سؤال هنا…" /><button className="button" disabled={busy || !text.trim()} aria-label="أرسل"><Send size={18} /></button></form>
           {messages.length > 0 && <button type="button" className="text-link chat-reset" disabled={busy} onClick={() => setMessages([])}>محادثة جديدة</button>}
-        </> : <p className="voice-note chat-locked">{!user ? <>لتكتب لفِلّو أي سؤال تريده، <Link to="/auth" className="text-link">سجّل الدخول بحساب الطفل</Link> بعد أن يفعّل ولي الأمر المحادثة.</> : <>محادثة فِلّو تحتاج موافقة ولي الأمر. اطلب منه تفعيلها من <Link to="/parent" className="text-link">مساحة ولي الأمر</Link>، ثم اكتب أي سؤال تريده.</>}</p>}
+        </> : <p className="voice-note chat-locked">{!user ? <>لتكتب لفِلّو أي سؤال تريده، <Link to="/auth" className="text-link">سجّل الدخول بحساب الطفل</Link>.</> : <>أوقف ولي أمرك محادثة فِلّو. اطلب منه تشغيلها من <Link to="/parent" className="text-link">مساحة ولي الأمر</Link>، ثم اكتب أي سؤال تريده.</>}</p>}
       </div>
     </div>
   </main>;

@@ -39,7 +39,7 @@ function ChildPanel({ kid, onSaved }: { kid: ParentData['children'][number]; onS
     {kid.recent.length === 0 ? <p>لا توجد عمليات بعد.</p> : <ul className="receipt">{kid.recent.map(d => <li key={d.id}><span>{new Date(d.createdAt).toLocaleDateString('ar-SA-u-nu-latn', { day: 'numeric', month: 'short' })} {d.note && `· ${d.note}`}</span><b>+{riyal(d.amount)}</b></li>)}</ul>}
     <form onSubmit={submit}><h3 className="sub-title">إعدادات طفلي</h3>
       <div className="setting-row"><div><b>المصروف الافتراضي اليومي</b><p>عملات للّعب في السوق الصغير فقط. أنفق اليوم {kid.spentToday} عملة.</p></div><input className="number-input" aria-label="المصروف الافتراضي اليومي" inputMode="numeric" value={allowance} onChange={e => setAllowance(e.target.value)} /></div>
-      <div className="setting-row"><div><b>محادثة فِلّو الذكية</b><p>تسمح لطفلك بكتابة أسئلته عن الادخار لمساعد ذكي. أسئلته وإجاباتها تُحفظ ويمكنك حذفها.</p></div><Switch checked={ai} onCheckedChange={setAi} aria-label="محادثة فِلّو الذكية" /></div>
+      <div className="setting-row"><div><b>محادثة فِلّو الذكية</b><p>تعمل تلقائيًا ليكتب طفلك أي سؤال لمساعد ذكي، ويمكنك إيقافها هنا. أسئلته وإجاباتها تُحفظ ويمكنك حذفها.</p></div><Switch checked={ai} onCheckedChange={setAi} aria-label="محادثة فِلّو الذكية" /></div>
       <div className="goal-actions"><button className="button" disabled={busy}>احفظ الإعدادات</button><button type="button" className="button secondary" onClick={() => { void clear({ data: { childId: kid.id } }).then(() => toast.success('حذفنا محادثات فِلّو.'), () => toast.error('تعذر الحذف.')); }}>احذف محادثات فِلّو</button></div></form>
   </section>;
 }

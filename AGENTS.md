@@ -33,5 +33,5 @@ use the editor.
 - TanStack Start file routes share the KenziProvider and Arabic RTL shell; educational rules live in plain TypeScript, so UI and tests use the same rules.
 - Cloud Auth accounts belong to parents; child data is parent-owned and protected by RLS. Demo state is session-memory-only and explicitly labeled, so it never impersonates persisted child data.
 - Points are issued once per activity by the database function, never by client-supplied reward values, to protect learning progress.
-- AI calls use the Lovable Gateway SDK inside authenticated server functions and require parent consent; photo-to-3D stays explicitly unavailable until a real service is connected.
+- AI calls use the Lovable Gateway SDK inside authenticated server functions and run for every signed-in child unless the parent switches them off, so the parent keeps the final say; photo-to-3D stays explicitly unavailable until a real service is connected.
 - The game is built on three.js with the `3d-game` skill. Before any change to the game, its rendering or its performance, small fixes included, read that skill when it is in your skill list. Why: flicker, freezes and lag in a three.js scene have causes that the obvious fix misses.

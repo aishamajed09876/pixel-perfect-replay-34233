@@ -110,7 +110,7 @@ export const askFloo = createServerFn({ method: 'POST' }).middleware([requireSup
   const child = await childOfUser(context.userId);
   // The manager may try FLOO without a child profile; nothing is stored for her.
   if (!child && !(await isAdmin(context))) return { answer: null, error: 'محادثة فِلّو متاحة لحساب الطفل.' };
-  if (child && !child.ai_enabled) return { answer: null, error: 'محادثة فِلّو الذكية تحتاج تفعيلًا من ولي أمرك في مساحته.' };
+  if (child && !child.ai_enabled) return { answer: null, error: 'أوقف ولي أمرك محادثة فِلّو. اطلب منه تشغيلها من مساحته.' };
   const { flooReply } = await import('./floo.server');
   const answer = await flooReply(data.messages);
   if (!answer) return { answer: null, error: 'فِلّو غير متاح الآن. حاول بعد قليل.' };
