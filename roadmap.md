@@ -7,3 +7,4 @@
 - [ ] Browser checks and scoring/savings tests.
 - [ ] External photo-to-3D reconstruction: waits for a chosen service.
 - [ ] Cloud Arabic voice services: integration prepared, not connected.
+- [ ] Hide the Lovable badge from the published site (waiting for approval; the current Pro plan supports it).
