@@ -22,8 +22,8 @@ function Neighborhood() {
     <div className="city-map">
       <img src={mapUrl} alt="خريطة حي كنزي: السوق والمكتبة وشارع التحديات والحديقة" width={1536} height={1024} fetchPriority="high" />
       <span className="map-hint"><MousePointerClick size={15} />اضغط على مبنى</span>
-      <img className="map-floo" src={flooUrl} alt="" style={{ left: `${selected ? selected.x + 9 : 50}%`, top: `${selected ? selected.y - 4 : 42}%` }} />
-      {places.map(p => <button key={p.id} className={`map-pin${selected?.id === p.id ? ' active' : ''}`} style={{ left: `${p.x}%`, top: `${p.y}%` }} aria-pressed={selected?.id === p.id} onClick={() => setSelected(p)}><span>{p.emoji}</span><b>{p.name}</b></button>)}
+      <img className="map-floo" data-testid="map-floo" src={flooUrl} alt="فِلّو رفيقك في الحي" width={96} height={96} style={{ left: `${selected ? selected.x + 9 : 50}%`, top: `${selected ? selected.y - 4 : 42}%` }} />
+      {places.map(p => <button key={p.id} aria-label={p.name} className={`map-pin${selected?.id === p.id ? ' active' : ''}`} style={{ left: `${p.x}%`, top: `${p.y}%` }} aria-pressed={selected?.id === p.id} onClick={() => setSelected(p)}><span aria-hidden="true">{p.emoji}</span><b>{p.name}</b></button>)}
     </div>
     <div className="map-card" role="status">{selected
       ? <><span className="place-emoji">{selected.emoji}</span><div><h2>{selected.name}</h2><p>{selected.text}</p></div><Link to={selected.to} className="button">ادخل {selected.name} <ArrowLeft size={18} /></Link></>
