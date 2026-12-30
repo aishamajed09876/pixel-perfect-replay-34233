@@ -1,23 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import {createFileRoute,Link} from '@tanstack/react-router';
+import {ArrowLeft,Camera,Compass,Sparkles,Play,ShieldCheck,Coins,Heart,Star,Check} from 'lucide-react';
+import {islandUrl,flooUrl,StationCard,TrustLine} from '@/components/kenzi/common';
+import {stations} from '@/lib/kenzi';
+export const Route=createFileRoute('/')({head:()=>({meta:[{title:'كنزي — حصّالتك تصبح عالمك'},{name:'description',content:'عالم سحري عربي يتعلّم فيه طفلك الادخار والتخطيط والعطاء من خلال اللعب مع فِلّو.'},{property:'og:title',content:'كنزي — حصّالتك تصبح عالمك'},{property:'og:description',content:'كل عملة صغيرة، بداية مغامرة كبيرة. اكتشف عالم كنزي.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'},{property:'og:image',content:islandUrl},{name:'twitter:image',content:islandUrl}]}),component:Home});
+function Home(){return <main><section className="hero"><div className="hero-inner"><div className="hero-copy"><span className="eyebrow hero-eyebrow"><Sparkles size={15}/>عالم صغير… لأحلام كبيرة</span><h1>حصّالتك<br/>تصبح <span>عالمك<svg viewBox="0 0 230 15" aria-hidden="true"><path d="M3 9Q105-4 226 8"/></svg></span><span className="heading-star">✦</span></h1><p>كل عملة تدّخرها تفتح لك بابًا لمغامرة جديدة!<br/>اكتشف عالمك، تعلّم مع فِلّو، واجعل أحلامك<br className="desktop-break"/> الصغيرة تكبر… خطوة بخطوة.</p><div className="hero-buttons"><Link to="/world" className="button large">ابدأ مغامرتك <ArrowLeft size={20}/></Link><a href="#how-it-works" className="button secondary large"><span className="play-icon"><Play size={15} fill="currentColor"/></span>كيف يعمل كنزي؟</a></div><TrustLine/><div className="little-promise"><span className="mini-avatars">🧑‍🚀 🧑‍🎨 🧑‍🔬</span><span><b>مغامرة اليوم، مهارة للمستقبل</b><small>التعلّم أجمل عندما يصبح لعبة!</small></span></div></div><div className="hero-visual"><span className="visual-spark one">✦</span><span className="visual-spark two">✧</span><img className="hero-island" src={islandUrl} alt="جزيرة كنزي الخيالية: حصالة كنز ومحطات ملونة بين الأشجار والشلالات" fetchPriority="high"/><div className="floating-note world-note"><span className="note-icon"><Compass size={22}/></span><span><b>عالمك ينتظرك!</b><small>5 محطات… ومغامرات لا تنتهي</small></span><Sparkles size={16}/></div><div className="floating-note coin-note"><span className="coin-symbol">✦</span><span><b>كل عملة تصنع فرقًا</b><small>ابدأ صغيرًا، واحلم كبيرًا</small></span></div><div className="hello-floo"><img src={flooUrl} alt="فِلّو، روبوت كنزي الودود"/><div><b>أهلًا يا بطل! <span>👋</span></b><p>أنا فِلّو، صديقك في كل مغامرة.</p></div></div></div></div><div className="hero-bottom"><span><Coins size={20}/> الادخار مغامرة</span><span><Compass size={20}/> التعلّم اكتشاف</span><span><Heart size={20}/> العطاء سعادة</span><span><Star size={20}/> وأنت بطل الحكاية</span></div></section>
+<section id="how-it-works" className="how-section section-wrap"><div className="section-heading"><span className="eyebrow">من حصّالتك… إلى عالمك</span><h2>ثلاث خطوات، ومغامرة تبدأ!</h2><p>شيء بسيط بين يديك، يصبح عالمًا مليئًا بالاحتمالات.</p></div><div className="steps-grid"><div className="step"><div className="step-graphic peach"><Camera size={35}/><span className="step-number">1</span><span className="step-spark">✦</span></div><h3>صوّر حصّالتك</h3><p>التقط صورًا لحصّالتك من أربع جهات،<br/> ودع خيالك يبدأ الرحلة.</p></div><div className="step-connector">········· <ArrowLeft size={17}/> ·········</div><div className="step"><div className="step-graphic mint"><Sparkles size={35}/><span className="step-number">2</span><span className="step-spark">✦</span></div><h3>اكتشف عالمك</h3><p>ادخل عالم كنزي السحري، وتعرّف على<br/> محطاته وشخصياته اللطيفة.</p></div><div className="step-connector">········· <ArrowLeft size={17}/> ·········</div><div className="step"><div className="step-graphic yellow"><Star size={35}/><span className="step-number">3</span><span className="step-spark">✦</span></div><h3>تعلّم، العب، وحقّق أحلامك</h3><p>أكمل التحديات، اجمع النجوم،<br/> واقترب من هدفك كل يوم.</p></div></div><p className="integration-footnote">عالم كنزي جاهز للاستكشاف. تحويل صور حصّالتك إلى مجسم شخصي يحتاج ربط خدمة متخصصة.</p></section>
+<section className="destinations-section"><div className="section-wrap"><div className="section-heading"><span className="eyebrow"><Compass size={16}/> وجهتك التالية</span><h2>خمس محطات… وخمس مهارات للحياة</h2><p>في كل زاوية من عالمك، حكاية جديدة وشيء جميل تتعلّمه.</p></div><div className="stations-grid">{stations.map(s=><StationCard key={s.id} station={s}/>)}</div><div className="section-action"><Link to="/world" className="button secondary">اكتشف عالمي <ArrowLeft size={18}/></Link></div></div></section>
+<section className="floo-section section-wrap"><div className="floo-art"><span className="floo-orbit"/><img src={flooUrl} alt="فِلّو يلوّح لك" loading="lazy"/><span className="floo-speech">معًا، نقدر نحقق أحلامنا! ✦</span></div><div className="floo-copy"><span className="eyebrow"><span className="tiny-dot"/> صديق صغير، دعم كبير</span><h2>قل مرحبًا لـ <span>فِلّو!</span></h2><p>صديقك الذكي، ورفيق كل خطوة. يسأل، يشرح، ويشجّعك<br/> لتكتشف بنفسك كيف تتخذ قرارات رائعة.</p><ul><li><Check size={18}/> يشرح لك المفاهيم بكلمات بسيطة</li><li><Check size={18}/> يساعدك على التفكير، لا يقرر بدلًا منك</li><li><Check size={18}/> يحتفل معك بكل إنجاز صغير</li></ul><Link to="/floo" className="button">تعرّف على فِلّو <ArrowLeft size={18}/></Link></div></section>
+<section className="parents-banner section-wrap"><div className="parent-symbol"><ShieldCheck size={38}/></div><div><span className="eyebrow">لأن مستقبلهم يستحق</span><h2>مغامرتهم ممتعة… واطمئنانك أولويتنا.</h2><p>تابع نمو مهارات طفلك وأهدافه، وكن شريكًا في رحلته نحو الوعي المالي.</p></div><Link to="/parent" className="button secondary">مساحة ولي الأمر <ArrowLeft size={18}/></Link></section>
+<section className="closing-section"><span>✦</span><h2>حلم صغير اليوم، عالم كبير غدًا.</h2><p>أول مغامرة لك تبدأ بعملة… وخطوة.</p><Link to="/world" className="button large">هيا نبدأ مغامرتنا! <ArrowLeft size={20}/></Link><small>كنزي — حصّالتك تصبح عالمك</small></section></main>;}
