@@ -6,7 +6,9 @@ import { authApi, BUCKET, buildChildState, childOfUser, childTotals, emailFor, l
 
 const uuid = z.string().uuid();
 const admin = async () => (await import('@/integrations/supabase/client.server')).supabaseAdmin;
-type AuthContext = { supabase: { rpc: (fn: 'has_role', args: { _user_id: string; _role: 'admin' }) => PromiseLike<{ data: boolean | null }> }; userId: string };
+type AuthContext = { supabase: { rpc: { (fn: 'has_role', args: { _user_id: string; _role: 'admin' }): PromiseLike<{ data: boolean | null }>; (fn: 'kenzi_claim_admin'): PromiseLike<{ data: boolean | null }> } }; userId: string };
+// The role is granted only once the manager's email is confirmed; every other account gets false.
+async function claimAdmin(context: AuthContext) { const { data } = await context.supabase.rpc('kenzi_claim_admin'); return data === true; }
 async function isAdmin(context: AuthContext) { const { data } = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' }); return data === true; }
 async function requireAdmin(context: AuthContext) { if (!(await isAdmin(context))) throw new Error('غير مسموح.'); }
 
@@ -43,7 +45,7 @@ export const resendVerification = createServerFn({ method: 'POST' }).inputValida
 export const loadKenzi = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const { data: profile, error } = await context.supabase.from('profiles').select('username,account_type').eq('id', context.userId).maybeSingle();
   if (error) throw error;
-  const [adminRole, child] = await Promise.all([isAdmin(context), childOfUser(context.userId)]);
+  const [adminRole, child] = await Promise.all([claimAdmin(context), childOfUser(context.userId)]);
   return { profile: { username: profile?.username ?? null, accountType: profile?.account_type === 'child' ? 'child' as const : 'parent' as const }, isAdmin: adminRole, child: child ? await buildChildState(child) : null };
 });
 export const completeItem = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(z.object({ itemId: z.string().max(40), answers: z.array(z.number().int().min(0).max(3)).max(5) })).handler(async ({ data, context }) => {

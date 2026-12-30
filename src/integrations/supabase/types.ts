@@ -638,6 +638,7 @@ export type Database = {
         Returns: boolean
       }
       kenzi_child_totals: { Args: { p_child: string }; Returns: Json }
+      kenzi_claim_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       app_role: "admin"

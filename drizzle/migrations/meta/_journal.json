@@ -29,6 +29,13 @@
       "when": 1798638831361,
       "tag": "0003_kenzi_child_totals",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798640055033,
+      "tag": "0004_kenzi_admin_after_verification",
+      "breakpoints": true
     }
   ]
 }
